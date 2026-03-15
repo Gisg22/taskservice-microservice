@@ -1,0 +1,7 @@
+version: '3.8'
+
+services:
+  taskservice:
+    build: .
+    ports:
+      - "5228:8080"

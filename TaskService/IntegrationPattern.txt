@@ -1,0 +1,12 @@
+For future integration with NotificationService, I would choose an asynchronous integration pattern.
+
+When the OnTaskCompleted event is triggered, the Task Service should publish a message to a message broker such as RabbitMQ.
+The NotificationService can then consume this event and send an email.
+
+Why asynchronous:
+- it reduces coupling between services
+- Task Service does not wait for email sending
+- better scalability
+- better fault tolerance if NotificationService is temporarily unavailable
+
+Using synchronous HTTP/REST would be simpler at first, but it would make Task Service dependent on NotificationService availability.
